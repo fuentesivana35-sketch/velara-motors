@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Velara Motors">
+  <g fill="none" stroke="#0B2A4D" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M6 12 L22 52 L38 12"/>
+    <path d="M38 12 V52"/>
+    <path d="M38 12 H50 A10 10 0 0 1 50 32 H38"/>
+    <path d="M44 32 L57 52"/>
+  </g>
+</svg>

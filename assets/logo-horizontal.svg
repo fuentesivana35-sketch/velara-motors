@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Velara Motors">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F4F2"/><stop offset=".5" stop-color="#A8B6C7"/><stop offset="1" stop-color="#7C8FA6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#p)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M6 12 L22 52 L38 12"/><path d="M38 12 V52"/>
+    <path d="M38 12 H50 A10 10 0 0 1 50 32 H38"/><path d="M44 32 L57 52"/>
+  </g>
+  <text x="80" y="38" font-family="'Playfair Display', Georgia, serif" font-size="27" letter-spacing="5" fill="#F4F4F2">VELARA</text>
+  <text x="81" y="54" font-family="Montserrat, Arial, sans-serif" font-size="9.5" letter-spacing="7.5" fill="#A8B6C7">MOTORS</text>
+</svg>

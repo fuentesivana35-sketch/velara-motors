@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>VELARA MOTORS · Automóviles premium</title>
+<meta content="VELARA MOTORS: lote especializado en compra y venta de automóviles premium y de alta gama. Selección cuidada, asesoría personalizada e información transparente." name="description"/>
+<meta content="VELARA MOTORS · Drive beyond expectations" property="og:title"/>
+<meta content="Una nueva perspectiva del lujo sobre ruedas. Inventario de automóviles premium con asesoría personalizada." property="og:description"/>
+<meta content="https://fuentesivana35-sketch.github.io/velara-motors/assets/frames/desktop/f_0001.webp" property="og:image"/>
+<meta content="#0B2A4D" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link as="image" href="assets/frames/desktop/f_0001.webp" rel="preload"/>
+<link href="estilo.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Entrada del logotipo: se dibuja y se retira solo (CSS), sin bloquear la página -->
+<div aria-hidden="true" class="entrada">
+  <svg class="entrada-vr" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4F4F2"/><stop offset=".5" stop-color="#A8B6C7"/><stop offset="1" stop-color="#7C8FA6"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#pl)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+      <path pathLength="1" d="M6 12 L22 52 L38 12"/>
+      <path pathLength="1" d="M38 12 V52"/>
+      <path pathLength="1" d="M38 12 H50 A10 10 0 0 1 50 32 H38"/>
+      <path pathLength="1" d="M44 32 L57 52"/>
+    </g>
+  </svg>
+  <span class="entrada-nome">VELARA <small>MOTORS</small></span>
+</div>
+
+<header class="topo">
+  <a aria-label="VELARA MOTORS, inicio" class="marca" href="#inicio">
+    <img alt="" class="marca-logo" src="assets/logo-vr.svg"/>
+    <span class="marca-texto">VELARA <small>MOTORS</small></span>
+  </a>
+  <button aria-controls="menu" aria-expanded="false" class="menu-btn" type="button"><span></span><span></span><em>Menú</em></button>
+  <nav aria-label="Secciones" class="menu" id="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#inventario">Inventario</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a class="menu-cta" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<!-- APERTURA: el video se reproduce con el desplazamiento -->
+<section class="cine" id="inicio" style="--altura: 440vh">
+  <div class="cine-palco">
+    <canvas aria-hidden="true" class="cine-canvas"></canvas>
+    <div class="cine-vinheta"></div>
+    <div class="momento" data-ate="0.3" data-de="0">
+      <div class="painel painel--limpio">
+        <h1 class="titulo-abertura">Drive beyond expectations.</h1>
+        <p class="apoio">Una nueva perspectiva del lujo sobre ruedas.</p>
+      </div>
+    </div>
+    <div class="momento momento--direita" data-ate="0.64" data-de="0.38">
+      <div class="painel painel--limpio">
+        <p class="destaque">Una selección extraordinaria. Una experiencia diferente.</p>
+      </div>
+    </div>
+    <div class="momento momento--centro" data-ate="1" data-de="0.74">
+      <div class="painel painel--limpio">
+        <p class="destaque">Encuentra el vehículo que representa tu siguiente etapa.</p>
+        <div class="botoes">
+          <a class="botao" href="#inventario">Explorar vehículos</a>
+          <a class="botao botao--fino" href="#nosotros">Conoce Velara</a>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="cine-dica"><span></span>desliza</div>
+  </div>
+</section>
+
+<!-- 01 PRESENTACIÓN + beneficios -->
+<section class="secao" id="presentacion">
+  <img alt="" class="arte arte--direita" loading="lazy" src="assets/img/sobre.webp"/>
+  <div class="secao-grade">
+    <div class="painel painel--limpio revelar">
+      <span class="rotulo">01</span>
+      <h2>El lujo está en cada detalle</h2>
+      <p>VELARA MOTORS es un lote especializado en vehículos premium. Reunimos una selección cuidadosamente elegida de automóviles con asesoría personalizada y atención profesional, desde la primera visita hasta la entrega.</p>
+      <ol class="passos">
+        <li><strong>Selección de vehículos premium</strong><span>Unidades escogidas por diseño, tecnología y desempeño.</span></li>
+        <li><strong>Información transparente</strong><span>Datos claros de cada automóvil antes de decidir.</span></li>
+        <li><strong>Atención directa</strong><span>Un asesor te acompaña durante todo el proceso de compra.</span></li>
+      </ol>
+      <div class="indicadores" aria-label="Indicadores del inventario">
+        <div><b data-conta="6">6</b><span>vehículos en exhibición</span></div>
+        <div><b data-conta="5">5</b><span>marcas</span></div>
+        <div><b data-conta="6">6</b><span>servicios</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 INVENTARIO -->
+<section class="secao secao--inventario" id="inventario">
+  <div class="painel painel--cabecalho revelar">
+    <span class="rotulo">02</span>
+    <h2>Inventario</h2>
+    <p>Encuentra el vehículo que representa tu siguiente etapa. Filtra por marca, tipo, año, precio o transmisión.</p>
+    <form class="filtros" aria-label="Filtros del inventario" onsubmit="return false">
+      <label>Marca<select data-filtro="marca"><option value="">Todas</option></select></label>
+      <label>Tipo<select data-filtro="categoria"><option value="">Todos</option></select></label>
+      <label>Año<select data-filtro="anio"><option value="">Todos</option></select></label>
+      <label>Precio<select data-filtro="precio">
+        <option value="">Cualquiera</option>
+        <option value="0-1500000">Hasta $1,500,000</option>
+        <option value="1500000-2000000">$1,500,000 a $2,000,000</option>
+        <option value="2000000-2500000">$2,000,000 a $2,500,000</option>
+        <option value="2500000-99999999">Más de $2,500,000</option>
+      </select></label>
+      <label>Transmisión<select data-filtro="transmision"><option value="">Todas</option></select></label>
+      <button class="limpiar" type="reset">Limpiar</button>
+    </form>
+    <p aria-live="polite" class="resultados" id="resultados"></p>
+  </div>
+  <div class="vitrina" id="vitrina"></div>
+  <p class="nota-demo">Inventario, precios y kilometraje de demostración (datos ficticios para el prototipo).</p>
+</section>
+
+<!-- 03 ESTILO DE VIDA (editorial) -->
+<section class="secao" id="estilo">
+  <img alt="" class="arte arte--esquerda" loading="lazy" src="assets/img/estilo.webp"/>
+  <div class="secao-grade secao-grade--direita">
+    <div class="painel painel--limpio revelar">
+      <span class="rotulo">03</span>
+      <h2>Más que conducir, es una manera de vivir</h2>
+      <p>Un automóvil dice cómo te mueves, qué valoras y hacia dónde vas. Por eso en VELARA no hablamos de unidades: hablamos de la próxima etapa de quien las maneja.</p>
+      <p class="cita">Tu próximo destino comienza aquí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 NOSOTROS -->
+<section class="secao" id="nosotros">
+  <img alt="" class="arte arte--direita" loading="lazy" src="assets/img/nosotros.webp"/>
+  <div class="secao-grade">
+    <div class="painel revelar">
+      <span class="rotulo">04</span>
+      <h2>Una alternativa moderna</h2>
+      <p>Somos la alternativa a la concesionaria tradicional. Creemos que elegir un automóvil es mucho más que elegir un medio de transporte: es una decisión que habla de personalidad, estilo de vida y nuevas experiencias. Nuestra filosofía: el verdadero lujo está en los detalles, en la confianza y en la experiencia que comienza desde el primer contacto.</p>
+      <dl class="misvis">
+        <div><dt>Misión</dt><dd>Ofrecer automóviles premium que combinen diseño, calidad y desempeño, con una experiencia de compra exclusiva, transparente y personalizada.</dd></div>
+        <div><dt>Visión</dt><dd>Convertirnos en una referencia del mercado de vehículos premium, reconocidos por nuestra atención, selección automotriz y compromiso con cada cliente.</dd></div>
+      </dl>
+      <ul class="valores" aria-label="Valores">
+        <li>Exclusividad</li><li>Transparencia</li><li>Confianza</li><li>Profesionalismo</li><li>Calidad</li><li>Atención personalizada</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SERVICIOS -->
+<section class="secao secao--larga" id="servicios">
+  <img alt="" class="arte arte--fundo" loading="lazy" src="assets/img/servicos.webp"/>
+  <div class="painel painel--cabecalho revelar">
+    <span class="rotulo">05</span>
+    <h2>Servicios</h2>
+    <p>Del primer vistazo a la entrega, cada paso con acompañamiento.</p>
+  </div>
+  <div class="servicos painel revelar">
+    <article><span>01</span><h3>Compra de vehículos</h3><p>Adquirimos automóviles premium previa valoración de la unidad.</p></article>
+    <article><span>02</span><h3>Venta de vehículos</h3><p>Una selección cuidada, con información clara de cada automóvil.</p></article>
+    <article><span>03</span><h3>Consignación</h3><p>Tu vehículo en nuestro lote, con atención profesional a los interesados.</p></article>
+    <article><span>04</span><h3>Recepción de vehículos a cuenta</h3><p>Recibimos tu vehículo como parte de pago, previa valoración.</p></article>
+    <article><span>05</span><h3>Asesoría de compra</h3><p>Te acompañamos durante todo el proceso, sin presiones.</p></article>
+    <article><span>06</span><h3>Orientación sobre financiamiento</h3><p>Opciones de compra y financiamiento sujetas a disponibilidad.</p></article>
+  </div>
+</section>
+
+<!-- 06 CONTACTO -->
+<section class="secao secao--contato" id="contacto">
+  <img alt="" class="arte arte--fundo arte--suave" loading="lazy" src="assets/img/contato.webp"/>
+  <div class="contacto-grade">
+    <div class="painel revelar contacto-datos">
+      <span class="rotulo">06</span>
+      <h2>Tu próximo destino comienza aquí</h2>
+      <p>Cuéntanos qué vehículo te interesa y un asesor te responderá directamente.</p>
+      <ul class="canales">
+        <li><span>WhatsApp</span><a class="js-whats" href="#" rel="noopener" target="_blank">Escribir a un asesor</a></li>
+        <li><span>Teléfono</span><a class="js-tel" href="#">+52 55 5555 0100</a></li>
+        <li><span>Ubicación del lote</span><a class="js-mapa" href="#" rel="noopener" target="_blank">Av. Presidente Masaryk 214, Polanco, Ciudad de México</a></li>
+      </ul>
+      <p class="nota-demo nota-demo--chica">Datos de contacto de demostración.</p>
+    </div>
+    <div class="painel painel--form revelar">
+      <form class="form" novalidate="">
+        <div class="campo">
+          <label for="f-nome">Nombre</label>
+          <input autocomplete="name" id="f-nome" name="nome" required=""/>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Teléfono</label>
+          <input autocomplete="tel" id="f-tel" inputmode="tel" name="telefone" required="" type="tel"/>
+        </div>
+        <div class="campo">
+          <label for="f-email">Correo electrónico</label>
+          <input autocomplete="email" id="f-email" name="email" required="" type="email"/>
+        </div>
+        <div class="campo">
+          <label for="f-veh">Vehículo de interés</label>
+          <select id="f-veh" name="vehiculo"><option value="">Aún no lo sé</option></select>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Mensaje</label>
+          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
+        </div>
+        <input aria-hidden="true" autocomplete="off" class="pote" name="_honey" tabindex="-1" type="text"/>
+        <button class="botao campo--inteiro" type="submit">Enviar mensaje</button>
+        <p aria-live="polite" class="form-status campo--inteiro" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <a aria-label="VELARA MOTORS" class="marca" href="#inicio">
+      <img alt="" class="marca-logo" src="assets/logo-vr.svg"/>
+      <span class="marca-texto">VELARA <small>MOTORS</small></span>
+    </a>
+    <span>Polanco, Ciudad de México</span>
+    <span>© <span data-ano=""></span> VELARA MOTORS · Drive beyond expectations.</span>
+  </div>
+</footer>
+
+<!-- Ficha individual del vehículo -->
+<div aria-hidden="true" aria-labelledby="ficha-titulo" aria-modal="true" class="ficha" id="ficha" role="dialog">
+  <div class="ficha-fundo" data-cerrar=""></div>
+  <div class="ficha-caja painel">
+    <button aria-label="Cerrar ficha" class="ficha-cerrar" data-cerrar="" type="button">×</button>
+    <div class="ficha-galeria">
+      <div class="ficha-visor apagado" id="ficha-visor">
+        <div class="visor-lienzo" id="visor-lienzo">
+          <img alt="" draggable="false" id="ficha-img"/>
+          <img alt="" aria-hidden="true" draggable="false" id="ficha-img2"/>
+          <span class="luces" id="ficha-luces"></span>
+          <i class="barrido"></i>
+        </div>
+      </div>
+      <div class="ficha-controles">
+        <button aria-pressed="false" class="ctl" id="luces-btn" type="button">Encender</button>
+        <input aria-label="Girar el vehículo" hidden id="giro-rango" max="359" min="0" type="range" value="45"/>
+        <button aria-pressed="false" class="ctl" hidden id="giro-auto" type="button">Girar 360°</button>
+      </div>
+      <div class="ficha-miniaturas" id="ficha-minis"></div>
+      <div class="ficha-nav">
+        <button aria-label="Vehículo anterior" id="ficha-prev" type="button">←</button>
+        <span id="ficha-pos"></span>
+        <button aria-label="Vehículo siguiente" id="ficha-next" type="button">→</button>
+      </div>
+    </div>
+    <div class="ficha-info">
+      <span class="rotulo" id="ficha-marca"></span>
+      <h3 id="ficha-titulo"></h3>
+      <p class="ficha-precio" id="ficha-precio"></p>
+      <p id="ficha-desc"></p>
+      <table class="ficha-specs"><tbody id="ficha-specs"></tbody></table>
+      <div class="botoes">
+        <a class="botao js-ficha-whats" href="#" rel="noopener" target="_blank">Solicitar por WhatsApp</a>
+        <a class="botao botao--fino js-ficha-form" href="#contacto">Enviar mensaje</a>
+      </div>
+      <p class="nota-demo nota-demo--chica">Precio y kilometraje de demostración.</p>
+    </div>
+  </div>
+</div>
+
+<a aria-label="Conversar en WhatsApp" class="whats" rel="noopener" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z" fill="currentColor"></path></svg>
+</a>
+<script src="config.js"></script>
+<script src="inventario.js"></script>
+<script src="app.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>
