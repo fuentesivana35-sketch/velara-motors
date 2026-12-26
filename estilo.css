@@ -376,7 +376,7 @@ body.ficha-abierta { overflow: hidden; }
 .canales li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--linha); }
 .canales span { font: 500 10px/1 var(--fonte-texto); letter-spacing: .24em; text-transform: uppercase; color: var(--texto-suave); }
 .canales a { text-decoration: none; font-weight: 500; transition: color .3s; width: fit-content; }
-.canales a:hover { color: var(--acento); text-decoration: underline; }
+.canales a[href]:hover { color: var(--acento); text-decoration: underline; }
 .painel--form { max-width: none; }
 .painel--form .form { margin-top: 0; }
 .campo label { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
@@ -423,7 +423,7 @@ body.ficha-abierta { overflow: hidden; }
 @keyframes respira { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
 .barrido { position: absolute; inset: 0; width: 45%; left: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
   background: linear-gradient(90deg, transparent, rgb(244 244 242 / .0) 10%, rgb(244 244 242 / .32) 50%, rgb(244 244 242 / 0) 90%, transparent); transform: translateX(-130%) skewX(-14deg); }
-.luz { position: absolute; width: 11%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transform: translate(-50%,-50%) scale(.2);
+.luz { position: absolute; width: calc(11% * var(--t, 1)); aspect-ratio: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transform: translate(-50%,-50%) scale(.2);
   background: radial-gradient(circle, rgb(255 255 255 / .98) 0, rgb(205 228 255 / .62) 20%, rgb(168 190 230 / .24) 46%, transparent 70%); }
 
 /* Tarjetas: la foto empieza apagada y se enciende al entrar en pantalla */

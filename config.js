@@ -16,7 +16,7 @@ window.SITE = {
   // DEMO: datos de contacto del lote
   lote: {
     telefone: "+52 55 5555 0100",
-    endereco: "Av. Presidente Masaryk 214, Polanco, Ciudad de México",
+    endereco: "Bulevar de los Faros 360, Col. Horizonte, C.P. 00000 (dirección ficticia)",
   },
 
   frames: {

@@ -78,7 +78,8 @@
     };
 
     const quadro = () => {
-      alvo = progresso() * (total - 1);
+      const bruto = progresso();
+      alvo = (window.VelaraCine ? window.VelaraCine(bruto) : bruto) * (total - 1);
       atual += (alvo - atual) * 0.18; // suaviza: sensación de película, no de diapositiva
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
@@ -172,6 +173,7 @@
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
+        document.dispatchEvent(new CustomEvent("velara:enviado"));
         form.reset();
         avisar("Recibimos su contacto. Pronto hablaremos con usted.", "ok");
       } catch (e) {

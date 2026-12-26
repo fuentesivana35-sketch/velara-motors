@@ -5,6 +5,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Las animaciones son opcionales: si fallan, todo sigue como antes
+  const fx = (n, ...a) => { try { const f = window.VelaraAnim && window.VelaraAnim[n]; if (f) { f(...a); return true; } } catch (e) { console.warn(e); } return false; };
   const money = (n) => "$" + n.toLocaleString("en-US");
   const km = (n) => n.toLocaleString("en-US") + " km";
   const nombre = (c) => `${c.marca} ${c.modelo}`;
@@ -16,7 +18,7 @@
   const lote = S.lote || {};
   const lw = $(".js-whats"); if (lw) lw.href = wa((S.whatsapp && S.whatsapp.mensagem) || "");
   const lt = $(".js-tel"); if (lt && lote.telefone) { lt.textContent = lote.telefone; lt.href = "tel:" + lote.telefone.replace(/[^\d+]/g, ""); }
-  const lm = $(".js-mapa"); if (lm && lote.endereco) { lm.textContent = lote.endereco; lm.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lote.endereco + " VELARA MOTORS"); }
+  const lm = $(".js-mapa"); if (lm && lote.endereco) { lm.textContent = lote.endereco; }
 
   /* ── Menú móvil ────────────────────────────────────────────────── */
   const btn = $(".menu-btn"), menu = $("#menu"), topo = $(".topo");
@@ -38,8 +40,8 @@
       ioC.unobserve(e.target);
       const fin = +e.target.dataset.conta;
       if (reduzir) { e.target.textContent = fin; return; }
-      const t0 = performance.now();
-      const paso = (t) => { const p = Math.min(1, (t - t0) / 1400); e.target.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
+      let t0 = null;
+      const paso = (t) => { if (t0 === null) t0 = t; const p = Math.min(1, Math.max(0, (t - t0) / 1400)); e.target.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
       requestAnimationFrame(paso);
     }), { threshold: 0.6 });
     cuentas.forEach((c) => { c.textContent = "0"; ioC.observe(c); });
@@ -77,7 +79,7 @@
       <button class="carro-foto" type="button" data-abrir="${c.id}" aria-label="Ver ficha de ${nombre(c)}">
         <span class="lienzo">
           <img src="${c.foto}" alt="${nombre(c)} ${c.anio}" loading="lazy" decoding="async"/>
-          ${(c.luces || []).map(([x, y]) => `<i class="luz" style="left:${x * 100}%;top:${y * 100}%"></i>`).join("")}
+          ${(c.luces || []).map(([x, y, t = 1]) => `<i class="luz" style="left:${x * 100}%;top:${y * 100}%;--t:${t}"></i>`).join("")}
           <i class="barrido"></i>
         </span>
       </button>
@@ -103,14 +105,15 @@
       </div>
     </article>`;
 
-  const pintar = () => {
+  const aplicar = () => {
     const lista = actual();
     vitrina.innerHTML = lista.length ? lista.map(tarjeta).join("") : '<p class="vacio">Ningún vehículo coincide con esos filtros. Prueba con otros criterios.</p>';
     $("#resultados").textContent = `${lista.length} de ${INV.length} vehículos`;
     encenderAlVer();
   };
+  const pintar = () => { if (!vitrina.children.length || !fx("repintar", vitrina, aplicar)) aplicar(); };
   const encenderAlVer = () => {
-    const cs = $$(".carro", vitrina);
+    const cs = $$(".carro:not(.sale)", vitrina);
     if (reduzir || !("IntersectionObserver" in window)) return cs.forEach((c) => c.classList.add("on"));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -143,13 +146,15 @@
   const rango = $("#giro-rango"), btnAuto = $("#giro-auto"), btnLuces = $("#luces-btn"), contLuces = $("#ficha-luces");
   const existe = (src) => new Promise((ok) => { const t = new Image(); t.onload = () => ok(true); t.onerror = () => ok(false); t.src = src; });
 
+  const anillos = {}; // cada auto se comprueba una sola vez, para cambiar rápido sin esperar
   const armarAnillo = async (c) => {
+    if (anillos[c.id]) return anillos[c.id];
     const izq = c.mira !== "der";
     const base = [{ az: izq ? 45 : 315, src: c.foto, flip: false }, { az: izq ? 315 : 45, src: c.foto, flip: true }];
     const par = (az, suf) => [{ az, src: sufijo(c, suf), flip: false }, ...(az > 0 && az < 180 ? [{ az: 360 - az, src: sufijo(c, suf), flip: true }] : [])];
     const todos = [...base, ...par(0, "-frente"), ...par(90, "-lateral"), ...par(135, "-trasera34"), ...par(180, "-trasera")];
     const ok = await Promise.all(todos.map((v) => existe(v.src)));
-    return todos.filter((_, k) => ok[k]).sort((a, b) => a.az - b.az);
+    return (anillos[c.id] = todos.filter((_, k) => ok[k]).sort((a, b) => a.az - b.az));
   };
 
   const pintarVisor = () => {
@@ -207,7 +212,10 @@
   const luces = (on) => { visor.classList.toggle("encendido", on); visor.classList.toggle("apagado", !on); btnLuces.setAttribute("aria-pressed", String(on)); btnLuces.textContent = on ? "Apagar" : "Encender"; };
   btnLuces.addEventListener("click", () => luces(!visor.classList.contains("encendido")));
 
-  const rellenar = async (i) => {
+  let turno = 0;
+  const rellenar = async (i, dir = 0) => {
+    const mioTurno = ++turno;
+    fx("salir", dir);
     parar(); luces(false);
     idx = (i + INV.length) % INV.length;
     const c = INV[idx], mio = idx;
@@ -219,9 +227,9 @@
       .map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("");
     $("#ficha-pos").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(INV.length).padStart(2, "0")}`;
     $(".js-ficha-whats").href = waCarro(c);
-    contLuces.innerHTML = (c.luces || []).map(([x, y]) => `<i class="luz" style="left:${x * 100}%;top:${y * 100}%"></i>`).join("");
+    contLuces.innerHTML = (c.luces || []).map(([x, y, t = 1]) => `<i class="luz" style="left:${x * 100}%;top:${y * 100}%;--t:${t}"></i>`).join("");
     const nuevo = await armarAnillo(c);
-    if (mio !== idx) return; // el usuario ya cambió de vehículo
+    if (mio !== idx || mioTurno !== turno) return; // el usuario ya cambió de vehículo
     anillo = nuevo;
     baseAz = c.mira === "der" ? 315 : 45;
     completo = anillo.some((v) => v.az > 112 && v.az < 248);
@@ -235,18 +243,21 @@
     rango.hidden = btnAuto.hidden = !completo;
     visor.classList.toggle("girable", anillo.length > 1);
     pintarVisor();
+    fx("entrar", dir);
     // secuencia de entrada: se enciende y, si hay vistas traseras, da una vuelta completa
-    setTimeout(() => { if (mio !== idx || !ficha.classList.contains("abierta")) return; luces(true);
-      if (completo && !reduzir) setTimeout(() => { if (mio === idx && !arr && !anim) { intro = true; girarA(0, 5200, 360); } }, 1300); }, 450);
+    setTimeout(() => { if (mio !== idx || mioTurno !== turno || !ficha.classList.contains("abierta")) return; luces(true);
+      if (completo && !reduzir) setTimeout(() => { if (mio === idx && !arr && !anim) { intro = true; girarA(0, 5200, 360); } }, 1300); }, 550);
   };
   const abrir = (id) => {
     previo = document.activeElement;
     rellenar(Math.max(0, INV.findIndex((c) => c.id === id)));
     ficha.classList.add("abierta"); ficha.setAttribute("aria-hidden", "false");
     document.body.classList.add("ficha-abierta");
+    fx("abrir", id);
     $(".ficha-cerrar").focus();
   };
-  const cerrar = () => {
+  const cerrar = (sinRegreso) => {
+    fx("cerrar", INV[idx].id, sinRegreso);
     parar(); ficha.classList.remove("abierta"); ficha.setAttribute("aria-hidden", "true");
     document.body.classList.remove("ficha-abierta");
     if (previo) previo.focus();
@@ -256,18 +267,18 @@
     if (e.target.closest("[data-cerrar]")) return cerrar();
     const m = e.target.closest("[data-az]"); if (m) girarA(+m.dataset.az);
   });
-  $("#ficha-prev").addEventListener("click", () => rellenar(idx - 1));
-  $("#ficha-next").addEventListener("click", () => rellenar(idx + 1));
+  $("#ficha-prev").addEventListener("click", () => rellenar(idx - 1, -1));
+  $("#ficha-next").addEventListener("click", () => rellenar(idx + 1, 1));
   $(".js-ficha-form").addEventListener("click", () => {
     const c = INV[idx];
-    if (selVeh) selVeh.value = `${nombre(c)} ${c.anio}`;
-    cerrar();
+    if (selVeh) { selVeh.value = `${nombre(c)} ${c.anio}`; selVeh.dispatchEvent(new Event("change")); }
+    cerrar(true);
   });
   addEventListener("keydown", (e) => {
     if (!ficha.classList.contains("abierta")) return;
     if (e.key === "Escape") cerrar();
-    if (e.key === "ArrowRight") rellenar(idx + 1);
-    if (e.key === "ArrowLeft") rellenar(idx - 1);
+    if (e.key === "ArrowRight") rellenar(idx + 1, 1);
+    if (e.key === "ArrowLeft") rellenar(idx - 1, -1);
     if (e.key === "Tab") { // el foco se queda dentro de la ficha
       const f = $$("button, a[href]", ficha).filter((x) => x.offsetParent !== null);
       const a = f[0], z = f[f.length - 1];
